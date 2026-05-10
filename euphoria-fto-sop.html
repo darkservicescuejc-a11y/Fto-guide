@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Euphoria EMS — FTO SOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --pink: #ff2d78;
+    --purple: #9b30ff;
+    --pink-soft: #ff6fa8;
+    --purple-soft: #c084fc;
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: rgba(155, 48, 255, 0.2);
+    --text: #f0eaf8;
+    --muted: #8878a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background mesh */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 10% 0%, rgba(255,45,120,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 90% 100%, rgba(155,48,255,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 50% 50%, rgba(155,48,255,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    animation: fadeDown 0.7s ease both;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink);
+    border: 1px solid rgba(255,45,120,0.4);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+    background: rgba(255,45,120,0.06);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 9vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #fff 0%, var(--pink-soft) 40%, var(--purple-soft) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(20px, 4vw, 32px);
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+
+  .divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    margin: 28px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(255,45,120,0.2), rgba(155,48,255,0.2));
+    border: 1px solid rgba(255,45,120,0.25);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-body {
+    padding: 24px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #c8bedd;
+    margin-bottom: 12px;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  /* Requirements list */
+  .req-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .req-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    color: #c8bedd;
+    line-height: 1.5;
+  }
+
+  .req-list li::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface2);
+    border-radius: 10px;
+    border: 1px solid rgba(155,48,255,0.12);
+    transition: border-color 0.2s;
+  }
+
+  .step:hover {
+    border-color: rgba(255,45,120,0.3);
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--pink);
+    background: rgba(255,45,120,0.1);
+    border: 1px solid rgba(255,45,120,0.25);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-text {
+    font-size: 14.5px;
+    color: #c8bedd;
+    line-height: 1.55;
+    padding-top: 4px;
+  }
+
+  /* Command pills */
+  .cmd {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--purple-soft);
+    background: rgba(155,48,255,0.12);
+    border: 1px solid rgba(155,48,255,0.3);
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+
+  /* Callout */
+  .callout {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 16px;
+    background: rgba(255,45,120,0.06);
+    border: 1px solid rgba(255,45,120,0.2);
+  }
+
+  .callout-icon { font-size: 18px; flex-shrink: 0; }
+
+  .callout p {
+    font-size: 14px;
+    color: #e0c8d8;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Bonus badge */
+  .bonus {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px 18px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, rgba(255,45,120,0.15), rgba(155,48,255,0.15));
+    border: 1px solid rgba(255,45,120,0.35);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pink-soft);
+  }
+
+  /* Subsection label */
+  .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--purple-soft);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .gap { margin-top: 20px; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 60px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .footer span {
+    color: var(--pink);
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="badge">Internal Documentation</div>
+    <h1>Euphoria EMS</h1>
+    <div class="subtitle">FTO — Field Training Operative SOP</div>
+    <div class="divider"></div>
+  </div>
+
+  <!-- Mission -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🎯</div>
+      <div class="section-title">Mission</div>
+    </div>
+    <div class="section-body">
+      <p>As a FTO you have the responsibility of training all new hires. You are the 2nd face new hires will see and the one they will be spending the most time with.</p>
+      <p>It is very important to remain professional and have a good attitude during this process. Be kind and give them a reason to come back and be active.</p>
+    </div>
+  </div>
+
+  <!-- FTO Requirements -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div class="section-title">FTO Requirements</div>
+    </div>
+    <div class="section-body">
+      <span class="label">Requirements to become a FTO</span>
+      <ul class="req-list">
+        <li>Be the rank of Nurse or higher</li>
+        <li>Have good morals and a good attitude</li>
+        <li>Meeting with FTO Supervisor in Discord VC</li>
+        <li>30 minutes of a "prompt to" training with FTO Supervisor</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Training Process -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔄</div>
+      <div class="section-title">Training Process</div>
+    </div>
+    <div class="section-body">
+      <p>FTOs can be activated at any time to either train a new hire, retrain a rehire, or train PD guardians.</p>
+
+      <span class="label gap" style="display:block; margin-top:20px;">Trainee Requirements</span>
+      <ul class="req-list">
+        <li>2 hours of training with FTO</li>
+        <li>Meet all requirements on FTO eval & reports</li>
+        <li>Extreme importance of RP</li>
+        <li>Knowledge of EMS rules</li>
+      </ul>
+
+      <div class="callout" style="margin-top:20px;">
+        <div class="callout-icon">🎟️</div>
+        <p><strong>Tickets:</strong> "New Hire Onboarding" tickets are a common way you will be asked to train someone. Once command tags the FTO role, type in the ticket asking the new hire when they are available. Only claim the ticket if you are able to complete training in full at the time requested.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Training Phase -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🏥</div>
+      <div class="section-title">Training Phase — In Game</div>
+    </div>
+    <div class="section-body">
+      <p style="margin-bottom:16px;">Complete <strong>all steps below before leaving the hospital.</strong> Do not skip steps — all FTOs must follow the same process.</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-text">Make sure they are clocked in on Discord</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-text">Make sure they are on Radio #2 — <span class="cmd">t /callsign "E-1 | Example"</span></div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-text">Explain Discord — chain of command, gen chat, timecard opps, announcements, etc.</div></div>
+        <div class="step"><div class="step-num">04</div><div class="step-text">Tour the hospital</div></div>
+        <div class="step"><div class="step-num">05</div><div class="step-text">Show personal locker and changing area</div></div>
+        <div class="step"><div class="step-num">06</div><div class="step-text">Get equipment — if they are brand new, buy the equipment for them</div></div>
+        <div class="step"><div class="step-num">07</div><div class="step-text">Have them open medical bag and get supplies</div></div>
+        <div class="step"><div class="step-num">08</div><div class="step-text">Show them where to get a car</div></div>
+        <div class="step"><div class="step-num">09</div><div class="step-text">Show them where to fix the car</div></div>
+        <div class="step"><div class="step-num">10</div><div class="step-text">Explain F5 — have them bind keys if needed</div></div>
+        <div class="step"><div class="step-num">11</div><div class="step-text">Take calls together</div></div>
+      </div>
+      <div class="callout">
+        <div class="callout-icon">⚠️</div>
+        <p>RP is <strong>not a choice</strong> — it is a requirement and must be done at every scene. Express this clearly to all trainees.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discord Phase -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💬</div>
+      <div class="section-title">Discord Phase — Post Training</div>
+    </div>
+    <div class="section-body">
+      <p>Once training is completed, wrap up in Discord by completing the FTO report and eval in the FTO section.</p>
+
+      <span class="label gap" style="display:block; margin-top:20px;">FTO Report</span>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-text">Run <span class="cmd">/fto report</span> — you will be asked to grade the trainee <strong>0–10</strong> on Driving, RP & 10 Codes. Add notes if needed.</div></div>
+      </div>
+
+      <span class="label" style="display:block; margin-top:20px;">FTO Eval</span>
+      <div class="steps">
+        <div class="step"><div class="step-num">01</div><div class="step-text">Run <span class="cmd">/fto start</span> — all of command will be pinged and a thread will open with the trainee's name.</div></div>
+        <div class="step"><div class="step-num">02</div><div class="step-text">Open the thread and checkmark each section that was covered or completed. Be honest when filling this out.</div></div>
+        <div class="step"><div class="step-num">03</div><div class="step-text">Submit the eval — the trainee will receive a pass or fail score. <strong>Anything below 40 is a fail</strong> and requires another 30 min–1 hour of training.</div></div>
+      </div>
+
+      <div class="bonus">
+        💰 &nbsp;You earn a <strong>$10,000 bonus</strong> for each completed training!
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusion -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <div class="section-title">Conclusion</div>
+    </div>
+    <div class="section-body">
+      <p>Treat all members with respect and follow these guidelines throughout your career as a FTO. As a FTO you will be held to a higher standard and expected to follow all of the above steps including all EMS rules.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Euphoria EMS</span> — Field Training Operative SOP &nbsp;|&nbsp; Internal Documentation
+  </div>
+
+</div>
+</body>
+</html>
